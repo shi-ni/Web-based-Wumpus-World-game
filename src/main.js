@@ -1,5 +1,7 @@
 import './style.css'
 
+import pyCode from './logic/wumpus_logic.py?raw'
+
 const PYODIDE_INDEX_URL = 'https://cdn.jsdelivr.net/pyodide/v0.26.1/full/'
 
 function clampInt(value, min, max) {
@@ -169,8 +171,6 @@ async function initPython() {
     // loadPyodide comes from index.html (CDN script)
     // eslint-disable-next-line no-undef
     pyodide = await loadPyodide({ indexURL: PYODIDE_INDEX_URL })
-
-    const pyCode = await fetch('/wumpus_logic.py').then((r) => r.text())
     pyodide.runPython(pyCode)
     createEpisode = pyodide.globals.get('create_episode')
 

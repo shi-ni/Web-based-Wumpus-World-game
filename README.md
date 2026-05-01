@@ -20,7 +20,7 @@ A web-based Wumpus World agent that **receives percepts dynamically** as it move
 
 The inference engine is implemented in Python and runs in the browser via **Pyodide**:
 
-- `public/wumpus_logic.py` — CNF conversion, resolution refutation, KB, world, and agent
+- `src/logic/wumpus_logic.py` — CNF conversion, resolution refutation, KB, world, and agent
 
 The JavaScript code is UI + rendering only:
 
