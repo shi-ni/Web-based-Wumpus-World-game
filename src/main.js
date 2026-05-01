@@ -131,10 +131,6 @@ function setStateFromPython() {
   const json = episode.state_json()
   lastState = JSON.parse(json)
   render()
-
-  if (lastState.status !== 'alive') {
-    stepBtn.disabled = true
-  }
 }
 
 function startNewEpisode() {
